@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiva — Your AI Executive Assistant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    body { font-family: "Inter", system-ui, sans-serif; margin: 0; background: #0b1120; color: #f9fafb; overflow-x: hidden; }
+    header { position: relative; text-align: center; padding: 140px 20px 100px; background: radial-gradient(circle at top right, #1e3a8a, #0b1120 70%); overflow: hidden; }
+    canvas#network-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+    header h1, header p, header a { position: relative; z-index: 2; }
+    header h1 { font-size: 3rem; background: linear-gradient(90deg, #93c5fd, #3b82f6, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 3s ease-in-out infinite alternate; }
+    @keyframes pulse { 0% { opacity: 0.9; } 100% { opacity: 1; } }
+    header p { font-size: 1.3rem; opacity: 0.9; margin-top: 0.5rem; margin-bottom: 2rem; }
+    .cta { display: inline-block; background: #3b82f6; color: white; padding: 14px 32px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: 0.3s ease; box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+    .cta:hover { background: #2563eb; box-shadow: 0 0 30px rgba(59,130,246,0.6); }
+    section { max-width: 1000px; margin: 80px auto; padding: 0 20px; }
+    h2 { font-size: 2rem; color: #93c5fd; margin-bottom: 1.5rem; text-align: center; }
+    .feature { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 25px; margin-bottom: 20px; transition: 0.3s ease; }
+    .feature:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }
+    .price-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 30px; text-align: center; transition: 0.3s ease; }
+    .price-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .price-card h3 { color: #60a5fa; margin-bottom: 10px; }
+    .signup-form { text-align: center; margin-top: 40px; }
+    input[type="email"] { padding: 12px 16px; border-radius: 8px; border: none; outline: none; width: 280px; max-width: 80%; margin-right: 10px; font-size: 1rem; }
+    button { padding: 12px 20px; border: none; border-radius: 8px; background: #3b82f6; color: white; font-weight: 600; cursor: pointer; transition: 0.3s ease; }
+    button:hover { background: #2563eb; box-shadow: 0 0 15px rgba(37,99,235,0.6); }
+    footer { text-align: center; padding: 60px 20px; background: #111827; color: #9ca3af; font-size: 0.9rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <canvas id="network-bg"></canvas>
+    <h1>Aiva — Your AI Executive Assistant</h1>
+    <p>Work like a CEO. Without the chaos.</p>
+    <a href="#signup" class="cta">Join the Private Beta</a>
+  </header>
+  <section>
+    <h2>What Aiva Does</h2>
+    <div class="feature"><h3>✉️ Smarter Email Management</h3><p>Aiva summarizes your inbox, drafts replies, and organizes messages by priority.</p></div>
+    <div class="feature"><h3>📅 Intelligent Scheduling</h3><p>No more back-and-forth. Aiva finds best times and syncs with your calendar.</p></div>
+    <div class="feature"><h3>🗒️ Meeting Notes & Follow-ups</h3><p>Aiva captures key points and sends summaries with action items automatically.</p></div>
+    <div class="feature"><h3>🧩 Daily Briefing</h3><p>Start each morning with a quick overview of top emails, meetings, and tasks.</p></div>
+    <div class="feature"><h3>🎙️ Optional Voice Interaction</h3><p>Talk to Aiva hands-free whenever you prefer.</p></div>
+  </section>
+  <section>
+    <h2>Pricing</h2>
+    <div class="pricing">
+      <div class="price-card"><h3>Free (Beta)</h3><p><b>$0/month</b></p><p>100 emails/month, daily brief</p></div>
+      <div class="price-card"><h3>Pro</h3><p><b>$29/month</b></p><p>Unlimited automation, smart scheduling</p></div>
+      <div class="price-card"><h3>Business</h3><p><b>$79/month</b></p><p>Shared inbox, analytics, team access</p></div>
+    </div>
+  </section>
+  <section id="signup">
+    <h2>Join the Private Beta</h2>
+    <p style="text-align:center;">Be among the first to experience an assistant that truly understands you.</p>
+    <div class="signup-form">
+      <form action="https://tally.so/r/mYbGkJ" method="POST" target="_blank">
+        <input type="email" name="email" placeholder="Enter your email" required />
+        <button type="submit">Request Access</button>
+      </form>
+      <p style="opacity:0.7; font-size:0.9rem; margin-top:10px;">No spam. No noise. Just early access.</p>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 Aiva Inc. — Your AI Executive Assistant</p>
+    <p><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Contact</a></p>
+  </footer>
+  <script>
+    const canvas = document.getElementById('network-bg');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = 400;
+      particles = Array.from({ length: 40 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(147,197,253,0.6)';
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      });
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(96,165,250,${1 - dist / 120})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
