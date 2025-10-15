@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Thanks — Aiva</title>
+<link rel="icon" href="assets/favicon.ico" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+body{font-family:Inter, system-ui, sans-serif;margin:0;background:#0b1120;color:#f9fafb;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.card{max-width:760px;text-align:center}
+h1{font-size:2rem;margin-bottom:8px;color:#7dd3fc}
+p{opacity:0.9}
+.btn{display:inline-block;background:#3b82f6;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;margin:8px}
+.share{margin-top:18px}
+footer{color:#9ca3af;font-size:0.9rem;text-align:center;padding:24px;background:#071025}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div style="margin-bottom:18px;">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="0 0 600 160" role="img" aria-label="Aiva logo">
+  <defs>
+    <radialGradient id="orbGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#7dd3fc">
+        <animate attributeName="stop-color" dur="8s" repeatCount="indefinite" values="#7dd3fc;#60a5fa;#38bdf8;#7dd3fc" />
+      </stop>
+      <stop offset="60%" stop-color="#2563eb">
+        <animate attributeName="stop-color" dur="8s" repeatCount="indefinite" values="#2563eb;#3b82f6;#1e40af;#2563eb" />
+      </stop>
+      <stop offset="100%" stop-color="#0ea5e9">
+        <animate attributeName="stop-color" dur="8s" repeatCount="indefinite" values="#0ea5e9;#60a5fa;#0284c7;#0ea5e9" />
+      </stop>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Orb -->
+  <g transform="translate(80,80)">
+    <circle cx="0" cy="0" r="48" fill="url(#orbGrad)" filter="url(#glow)">
+      <animate attributeName="r" dur="8s" repeatCount="indefinite" values="46;50;48" />
+    </circle>
+  </g>
+
+  <!-- Wordmark 'Aiva' in light-blue matching orb center colors -->
+  <g transform="translate(160,112)">
+    <style>
+      .word { font: 700 48px 'Inter', 'DejaVu Sans', sans-serif; }
+    </style>
+    <text class="word" x="0" y="0" fill="#7dd3fc">Aiva</text>
+  </g>
+</svg>
+</div>
+    <h1>🎉 You're on the waitlist!</h1>
+    <p>Thank you — we'll reach out with your private beta invite shortly.</p>
+    <div style="margin-top:18px;">
+      <a class="btn" href="index.html">Back to Aiva</a>
+    </div>
+    <div class="share">
+      <a class="btn" href="https://twitter.com/intent/tweet?url=https://aivaassistant.com&text=Just joined the Aiva beta - the AI executive assistant" target="_blank">Share on X</a>
+      <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://aivaassistant.com" target="_blank">Share on LinkedIn</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2025 Aiva Inc.</p>
+</footer>
+</body>
+</html>
